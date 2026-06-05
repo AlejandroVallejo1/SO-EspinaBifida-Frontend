@@ -96,9 +96,13 @@ export async function postComodatoPdf(payload: ComodatoEmitPayload): Promise<{ b
       headers: { Accept: "application/pdf" },
     });
     const cd = res.headers["content-disposition"] ?? res.headers["Content-Disposition"];
-    const fn =
-      filenameFromContentDisposition(typeof cd === "string" ? cd : Array.isArray(cd) ? cd[0] : null) ||
-      "comodato_contrato.pdf";
+    let cdHeader: string | null = null;
+    if (typeof cd === "string") {
+      cdHeader = cd;
+    } else if (Array.isArray(cd)) {
+      cdHeader = cd[0];
+    }
+    const fn = filenameFromContentDisposition(cdHeader) || "comodato_contrato.pdf";
     return { blob: res.data, filename: fn };
   } catch (e) {
     throw new Error(await comodatoErrorMessage(e));

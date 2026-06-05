@@ -1,6 +1,5 @@
 import axios from "@api/axios";
 import { getUserFriendlyErrorMessage } from "@lib/userFriendlyError";
-import { fetchMunicipiosCiudad } from "@api/statistics";
 import type {
   EntidadFederativaItem,
   ReporteDemograficoResponse,
@@ -76,4 +75,4 @@ export async function fetchEntidadesFederativas(): Promise<EntidadFederativaItem
   }
 }
 
-export { fetchMunicipiosCiudad };
+export { fetchMunicipiosCiudad } from "@api/statistics";
